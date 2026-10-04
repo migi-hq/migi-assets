@@ -1,6 +1,6 @@
 /* 🔴 這個檔案是產生的，不要手改 —— 改 tokens.json 然後跑 `npm run build`。
    來源：@migi/assets ／ tokens.json
-   共 92 個 token */
+   共 98 個 token */
 export const C = {
   // ── color ──
   brand: 'var(--brand)',
@@ -57,6 +57,13 @@ export const C = {
   xl: 'var(--xl)',
   xxl: 'var(--xxl)',
   h: 'var(--h)',
+  // ── tablet ──
+  tbS: 'var(--tb-s)',
+  tbM: 'var(--tb-m)',
+  tbL: 'var(--tb-l)',
+  tbH: 'var(--tb-h)',
+  tbScore: 'var(--tb-score)',
+  tbMoney: 'var(--tb-money)',
   // ── space ──
   sp1: 'var(--sp-1)',
   sp2: 'var(--sp-2)',
