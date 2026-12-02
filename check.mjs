@@ -15,6 +15,16 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
+
+/* 🆕 v1.17.0：只有 surface 群組可以有深色值（見 build.mjs 那段）。
+   字面名字（--white、--ink、--brand…）一旦有了 $dark，就是「名字說一件事、內容是另一件事」 */
+const T = JSON.parse(readFileSync(join(HERE, 'tokens.json'), 'utf8'))
+const badDark = Object.entries(T).flatMap(([g, items]) =>
+  g === 'surface' ? [] : Object.entries(items).filter(([, d]) => d.$dark).map(([k]) => k))
+if (badDark.length) {
+  console.error('🔴 這些不是 surface 群組卻有 $dark：' + badDark.join('、') + ' —— 深色值只能放在語意 token 上')
+  process.exit(1)
+}
 const before = ['dist/tokens.css', 'dist/tokens.js']
   .map((f) => { try { return readFileSync(join(HERE, f), 'utf8') } catch { return null } })
 

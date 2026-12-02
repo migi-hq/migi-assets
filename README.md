@@ -241,6 +241,41 @@ bears/default-avatar.svg     ← avatar_bear = null 時的通用小熊
 
 ---
 
+## 🖥 後台介面（`surface` ＋ `shell` 群組，2026-12-02 · v1.17.0）
+
+從 POS「即時桌況」抽出來，**POS 與管理後台共用**（使用者 12-02：「POS 即時桌況 UI/UX 當作未來 POS 與管理後台共用 token」）。
+
+```
+App 標準色（color 群組）   全平台通用，一份
+surface（sf-*）            後台介面的「語意」色：工作區、側邊欄、卡片、文字、選中、強調…
+                           值一律引用 color／dark 群組，不寫新色碼
+shell                      側邊欄寬 224、左右留白 24、導覽一列 40、桌卡高 158、間距 10
+```
+
+### 🌙 深色是「掛在哪一層，哪一層就變深」
+`sf-*` 每一個都有 `$dark` 值，輸出成 `[data-theme="dark"] { … }`。
+```html
+<div data-theme="dark"> … 這裡面讀 var(--sf-*) 的東西全部變深色 … </div>
+```
+⚠ **只有讀 `--sf-*` 的東西會變**。還在讀 `--white`／`--ink` 的畫面照舊是淺色 ——
+  所以 POS 目前只在「即時桌況」那一頁掛 `data-theme`，其他頁改成讀 `--sf-*` 之後再打開。
+🔴 **字面名字永遠不准有深色值**（`--white` 不能變深灰）—— `check.mjs` 擋：只有 `surface` 群組可以有 `$dark`。
+
+### 新頁面怎麼用
+| 要畫的東西 | 用 |
+|---|---|
+| 工作區底 | `--sf-bg` |
+| 側邊欄、頂列 | `--sf-panel` ＋ 邊線 `--sf-line` |
+| 卡片 | `--sf-card` ＋ `--sf-line` |
+| 主文字／次要／提示 | `--sf-text` ／ `--sf-text-2` ／ `--sf-mute` |
+| 選中的導覽 | `--sf-sel`（字 `--sf-text`） |
+| 中性膠囊 | `--sf-tag` ＋ `--sf-tag-fg` |
+| 「要店員過去」的實心標記 | `--sf-strong` ＋ `--sf-strong-fg` |
+| 強調文字（快到時間、預留框） | `--sf-accent` |
+| 開關打開 | 軌道 `--sf-switch-on`、圓鈕 `--sf-knob` |
+
+---
+
 ## ⏳ 還沒收進來的
 
 - **字型** `LXGW WenKai TC`（牌面國字用）——

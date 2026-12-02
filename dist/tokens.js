@@ -1,6 +1,6 @@
 /* 🔴 這個檔案是產生的，不要手改 —— 改 tokens.json 然後跑 `npm run build`。
    來源：@migi/assets ／ tokens.json
-   共 99 個 token */
+   共 123 個 token */
 export const C = {
   // ── color ──
   brand: 'var(--brand)',
@@ -41,6 +41,32 @@ export const C = {
   dkText2: 'var(--dk-text-2)',
   dkText3: 'var(--dk-text-3)',
   dkScrim: 'var(--dk-scrim)',
+  // ── surface ──
+  sfBg: 'var(--sf-bg)',
+  sfPanel: 'var(--sf-panel)',
+  sfCard: 'var(--sf-card)',
+  sfRaise: 'var(--sf-raise)',
+  sfLine: 'var(--sf-line)',
+  sfText: 'var(--sf-text)',
+  sfText2: 'var(--sf-text-2)',
+  sfMute: 'var(--sf-mute)',
+  sfSel: 'var(--sf-sel)',
+  sfTag: 'var(--sf-tag)',
+  sfTagFg: 'var(--sf-tag-fg)',
+  sfStrong: 'var(--sf-strong)',
+  sfStrongFg: 'var(--sf-strong-fg)',
+  sfUse: 'var(--sf-use)',
+  sfUseBd: 'var(--sf-use-bd)',
+  sfPill: 'var(--sf-pill)',
+  sfAccent: 'var(--sf-accent)',
+  sfSwitchOn: 'var(--sf-switch-on)',
+  sfKnob: 'var(--sf-knob)',
+  // ── shell ──
+  shellSideW: 'var(--shell-side-w)',
+  shellGutter: 'var(--shell-gutter)',
+  shellNavH: 'var(--shell-nav-h)',
+  tcH: 'var(--tc-h)',
+  tcGap: 'var(--tc-gap)',
   // ── radius ──
   rPill: 'var(--r-pill)',
   rLg: 'var(--r-lg)',

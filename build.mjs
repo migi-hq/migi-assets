@@ -48,6 +48,12 @@ const jsName = (k) => k.replace(/-(\w)/g, (_, c) => c.toUpperCase())
 const groups = Object.entries(tokens)
 const lines = []
 const jsLines = []
+/* 🆕 v1.17.0（2026-12-02）：token 可以多一個 `$dark` 值 ⇒ 另外輸出到 `[data-theme="dark"]` 那一段。
+   ⚠ 選擇器掛在**任何元素**上都生效（不只 :root）—— POS 可以只讓「即時桌況」那一頁變深色，
+     其他頁還沒改成讀這組 token 之前維持淺色，不會變成一半深一半淺。
+   ⚠ 只有 surface 這種「語意」token 才可以有 `$dark`。--white／--ink 這種字面名字
+     **永遠不准**有深色值（名字說白、內容是深灰 ＝ 硬規則 13.9 那個病）。check.mjs 會擋。 */
+const darkLines = []
 
 for (const [group, items] of groups) {
   lines.push(`  /* ── ${group} ── */`)
@@ -61,6 +67,7 @@ for (const [group, items] of groups) {
        🔴 若吐原始值，JS 端會變成第二份**已經解析過**的真相，
          那就回到今天的問題了。 */
     jsLines.push(`  ${jsName(key)}: 'var(${cssName(key)})',`)
+    if (def.$dark) darkLines.push(`  ${cssName(key)}: ${def.$dark};`)
   }
 }
 
@@ -70,7 +77,8 @@ const banner = `/* 🔴 這個檔案是產生的，不要手改 —— 改 token
 
 mkdirSync(join(HERE, 'dist'), { recursive: true })
 writeFileSync(join(HERE, 'dist/tokens.css'),
-  `${banner}\n:root {\n${lines.join('\n')}\n}\n`, 'utf8')
+  `${banner}\n:root {\n${lines.join('\n')}\n}\n` +
+  (darkLines.length ? `\n/* 深色：掛在要變深色的那一層（例：POS 桌況頁的外框 data-theme="dark"） */\n[data-theme="dark"] {\n  color-scheme: dark;\n${darkLines.join('\n')}\n}\n` : ''), 'utf8')
 
 writeFileSync(join(HERE, 'dist/tokens.js'),
   `${banner}\nexport const C = {\n${jsLines.join('\n')}\n}\nexport default C\n`, 'utf8')
