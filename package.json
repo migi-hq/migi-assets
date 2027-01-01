@@ -3,16 +3,18 @@
   "version": "1.0.0",
   "description": "MIGI 三端共用的設計 token 與品牌美術",
   "type": "module",
-  "files": ["dist", "bears", "tokens.json"],
+  "files": ["dist", "bears", "avatar.js", "tokens.json"],
   "exports": {
     "./tokens.css": "./dist/tokens.css",
     "./tokens.js": "./dist/tokens.js",
     "./bears/*": "./bears/*",
+    "./avatar.js": "./avatar.js",
     "./tokens.json": "./tokens.json"
   },
   "scripts": {
     "build": "node build.mjs",
-    "check": "node check.mjs"
+    "check": "node check.mjs",
+    "test": "node tests/avatar.test.mjs"
   },
   "license": "UNLICENSED",
   "private": false
