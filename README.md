@@ -112,11 +112,12 @@ brand: '#FAD6DC'           // ❌
 
 → **判準問的是「它為什麼存在」，不是「它畫的是什麼」。**
 
-### 目前收了 8 張
+### 目前收了 9 張
 
 ```
 bears/bear-rank-{bronze,silver,gold,platinum,diamond,master,quegod}.webp
 bears/default-avatar.svg     ← avatar_bear = null 時的通用小熊
+bears/bear-mail.webp         ← 郵差熊（avatar_bear = mail），養成小熊升到 Lv.4 獲得；會出現在四端 ⇒ 算識別不算內容
 ```
 
 ---
